@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1d6fd6">
+<title>Pla Size</title>
+<meta name="description" content="Pla Size เครื่องมือประเมินความยาวและน้ำหนักปลาทะเลอัจฉริยะ สรุปข้อมูลสถิติการประมงจากไฟล์ที่เครื่องบันทึก">
+<meta property="og:title" content="Pla Size">
+<meta property="og:description" content="เครื่องมือประเมินความยาวและน้ำหนักปลาทะเลอัจฉริยะ เพื่ออำนวยความสะดวกในการเก็บข้อมูลสถิติการประมง">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐟%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b2a5b;--muted:#5a7396;--line:#d3e5f8;--card:#fff;--blue:#1d6fd6;--cyan:#12b8c8;--shadow:0 12px 30px rgba(29,111,214,.14)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Sarabun","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;background:linear-gradient(180deg,#d7f1ff 0%,#eef9ff 38%,#fff 100%) fixed}
+button,input,select,textarea{font:inherit}
+input,select,textarea{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:10px}
+select option{background:#fff;color:var(--ink)}
+::placeholder{color:#8aa3c4}
+input:focus,select:focus{outline:none;border-color:var(--cyan)!important;box-shadow:0 0 0 3px rgba(18,184,200,.22)}
+.wrap{max-width:1180px;margin:auto;padding-left:24px;padding-right:24px}
+.top{background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.topin{height:100px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:85px;height:85px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:34px;overflow:hidden;cursor:pointer;position:relative;flex:0 0 auto;box-shadow:0 0 0 3px #fff,0 6px 18px rgba(29,111,214,.35)}
+.logo img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.brand b{font-size:24px;letter-spacing:-.4px;color:var(--ink)}
+.brand small{display:block;color:#6b8bb5;font-size:11px;letter-spacing:1.5px;margin-top:2px}
+.pill{border-radius:30px;padding:7px 12px;font-size:11px;font-weight:700;white-space:nowrap;background:#fff4d6;color:#9a6700;border:1px solid #ffe08a}
+.pill.on{background:#dcfce9;color:#11804a;border-color:#a7ebc6}
+.pill.off{background:#eef3f9;color:#5a7396;border-color:var(--line)}
+.shell{display:grid;grid-template-columns:210px minmax(0,1fr);gap:22px;padding-top:24px;padding-bottom:36px;align-items:start}
+.nav{position:sticky;top:122px;display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--shadow)}
+.nav button{display:flex;align-items:center;gap:10px;border:0;background:transparent;border-radius:12px;padding:11px 12px;font-size:13px;font-weight:700;color:#3d5f8c;cursor:pointer;text-align:left}
+.nav button .ic{width:22px;text-align:center;font-size:16px}
+.nav button:hover{background:#eef6ff}
+.nav button.on{background:#dff4ff;color:#0b5fcf;box-shadow:inset 0 0 0 1px #9fd3ff}
+.page{display:none}
+.page.on{display:block}
+.eyebrow{color:#0f9fb3;font-size:11px;font-weight:800;letter-spacing:1.6px}
+.hero{padding:4px 0 18px}
+.hero h1{font-size:clamp(26px,4vw,36px);margin:7px 0;letter-spacing:-.8px;color:var(--ink)}
+.hero p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px}
+.cardhead{padding:18px 22px 14px;border-bottom:1px solid var(--line)}
+.cardhead h2{font-size:16px;margin:0;color:var(--ink)}
+.cardhead p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.body{padding:20px 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.field label{display:block;font-size:12px;font-weight:700;color:#3d5f8c;margin-bottom:6px}
+.field input,.field select,.sel{width:100%;height:44px;padding:0 12px}
+.btn{border:1px solid var(--line);border-radius:12px;padding:11px 16px;font-weight:700;font-size:13px;cursor:pointer;background:#fff;color:#2b5da8}
+.btn.primary{background:linear-gradient(135deg,#1d6fd6,#12b8c8);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(29,111,214,.3)}
+.btn.light{background:#e3f6fb;border-color:#aee3ef;color:#0b86a0}
+.btn.wh{background:#fff;border-color:#fff;color:#0a5bd8}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hint{font-size:11px;line-height:1.65;color:#6b86a8;margin:10px 0 0}
+.smallbtn{border:1px solid var(--line);background:#fff;color:#2b5da8;border-radius:9px;padding:8px 11px;font-size:11px;font-weight:700;cursor:pointer}
+.smallbtn.danger{color:#d64545}
+.result{background:linear-gradient(150deg,#15b7d0 0%,#1d6fd6 100%);border:0;border-radius:24px;padding:22px;min-height:340px;display:flex;flex-direction:column;color:#fff;box-shadow:0 18px 40px rgba(29,111,214,.35)}
+.result-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.result-label{font-size:12px;font-weight:800;color:rgba(255,255,255,.9)}
+.live{display:inline-flex;align-items:center;gap:6px;color:#fff;font-size:10px;font-weight:800;background:rgba(255,255,255,.24);border-radius:30px;padding:6px 9px}
+.live i{width:6px;height:6px;border-radius:50%;background:#7dffb8}
+.live:not(.off) i{animation:pulse 1.2s infinite}
+.live.off{color:rgba(255,255,255,.88);background:rgba(255,255,255,.16)}
+.live.off i{background:rgba(255,255,255,.7)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.stab{display:inline-block;margin-left:8px;border-radius:6px;padding:4px 8px;font-size:10px;font-weight:800}
+.stab:empty{display:none}
+.stab.ok{background:#d8ffe9;color:#0d7a43}
+.stab.busy{background:#fff1c9;color:#8a5a00}
+.photo{position:relative;overflow:hidden;background:#eaf6ff;display:grid;place-items:center}
+.photo .ph{font-size:22px;line-height:1}
+.photo img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s}
+.photo img.ok{opacity:1}
+.photo.big{height:210px;border-radius:18px;margin:18px 0 12px;background:linear-gradient(180deg,#e9f7ff,#fff);box-shadow:0 0 0 3px rgba(255,255,255,.9),0 10px 28px rgba(0,40,110,.28)}
+.photo.big .ph{width:100%;height:100%;display:grid;place-items:center}
+.photo.big .ph svg{width:80%;height:80%}
+.photo.big img{object-fit:contain;background:#fff}
+.photo.sm{width:40px;height:40px;border-radius:10px;flex:0 0 auto}
+.sc{display:flex;align-items:center;gap:10px}
+.fishname{font-size:30px;font-weight:850;letter-spacing:-.6px;margin:0;color:#fff}
+.latin{font-size:12px;color:rgba(255,255,255,.9);font-style:italic;margin-top:5px}
+.code{display:inline-block;background:rgba(255,255,255,.24);color:#fff;border-radius:6px;padding:4px 8px;font-size:10px;font-weight:800;letter-spacing:.5px;margin-top:10px}
+.measurements{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:18px}
+.metric{background:#fff;border:0;border-radius:16px;padding:14px;box-shadow:0 8px 20px rgba(0,40,110,.18)}
+.metric small{display:block;color:#6a86a8;font-size:11px}
+.metric strong{display:block;color:#0a5bd8;font-size:34px;font-weight:850;margin-top:5px;font-variant-numeric:tabular-nums}
+.metric em,.stat em{font-size:12px;font-style:normal;color:#6a86a8;font-weight:600}
+.resultnote{margin-top:auto;padding-top:16px;color:rgba(255,255,255,.88);font-size:11px;line-height:1.9}
+.placeholder{display:grid;place-items:center;text-align:center;min-height:280px;color:rgba(255,255,255,.9);align-content:center}
+.placeholder .big{font-size:42px;margin-bottom:10px}
+.placeholder b{display:block;color:#fff;font-size:17px}
+.placeholder span{font-size:12px;margin-top:6px;line-height:1.7;max-width:300px}
+.placeholder .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background:rgba(255,255,255,.16);border-radius:8px;padding:6px 10px;margin-top:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px}
+.stats .stat:nth-child(1){border-top:4px solid #12b8c8}
+.stats .stat:nth-child(2){border-top:4px solid #1d6fd6}
+.stats .stat:nth-child(3){border-top:4px solid #ffb020}
+.stats .stat:nth-child(4){border-top:4px solid #ff6b6b}
+.stat .sic{font-size:20px;margin-bottom:8px}
+.stat small{display:block;color:#6a86a8;font-size:11px}
+.stat strong{display:block;font-size:30px;font-weight:850;margin-top:4px;color:var(--ink);font-variant-numeric:tabular-nums}
+.historyhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px;flex-wrap:wrap}
+.historyhead h2{font-size:17px;margin:0;color:var(--ink)}
+.historyhead p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.history-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tablewrap{overflow:auto}
+.table{width:100%;border-collapse:collapse;white-space:nowrap}
+.table th{background:#f1f7ff;color:#4a6a95;text-align:left;font-size:11px;padding:12px 14px;font-weight:700}
+.table td{padding:10px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--ink)}
+.table input{height:34px;padding:0 8px;width:100%;min-width:80px}
+.table tr.bad td{background:#fff0f0}
+.num{text-align:right!important;font-weight:750;font-variant-numeric:tabular-nums}
+.species-cell b{display:block;font-size:12px;color:var(--ink)}
+.species-cell small{font-size:10px;color:#6b86a8}
+.emptyrow{text-align:center!important;color:#6b86a8;padding:24px!important}
+.freq{max-width:260px;overflow:hidden;text-overflow:ellipsis;font-size:11px;color:#4a6a95}
+.warn{background:#fff8e1;border:1px solid #ffe08a;color:#7a5400;border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:12px}
+.warn.bad{background:#ffecec;border-color:#ffb4b4;color:#a12626}
+.warn.good{background:#e8fbf1;border-color:#a7ebc6;color:#0f7a45}
+#fb{display:none;margin-top:12px}
+#fbt{width:100%;height:150px;border-radius:10px;padding:10px;font-size:12px}
+.ab{font-size:14px;line-height:1.8;margin:0 0 10px}
+.steps{margin:0 0 6px;padding-left:22px;line-height:1.9;font-size:14px}
+.feat{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.feat li{background:#f1f7ff;border-radius:12px;padding:10px 14px;font-size:14px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#0b2a5b;color:#fff;font-weight:700;border-radius:10px;padding:11px 16px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;box-shadow:var(--shadow);z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hostedonly{display:none}
+.hosted .hostedonly{display:block}
+.hosted .devonly{display:none!important}
+/* โหมดโปสเตอร์ */
+body.poster .nav,body.poster .hero p,body.poster .historyhead,body.poster #p-home .card.tablewrap,body.poster .resultnote{display:none}
+body.poster .shell{grid-template-columns:minmax(0,1fr);max-width:820px;margin:auto}
+body.poster .layout{grid-template-columns:1fr}
+body.poster .photo.big{height:250px}
+body.poster .metric strong{font-size:46px}
+body.poster .fishname{font-size:36px}
+/* ฟอนต์หัวข้อและตัวเลข */
+h1,h2,h3,.brand b,.fishname,.metric strong,.stat strong,.nav button,.btn,.pill,.eyebrow,.table th{font-family:"Prompt","Sarabun",system-ui,sans-serif}
+.hero h1{font-weight:600;letter-spacing:-.2px}
+.fishname,.metric strong,.stat strong{font-weight:600}
+@media(max-width:760px){
+.wrap{padding-left:15px;padding-right:15px}
+.topin{height:78px}
+.logo{width:62px;height:62px;font-size:28px}
+.brand b{font-size:20px}
+.shell{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:14px}
+.nav{top:78px;z-index:15;flex-direction:row;overflow-x:auto;padding:6px;border-radius:14px}
+.nav button{white-space:nowrap;flex:0 0 auto;padding:9px 12px}
+.layout{grid-template-columns:1fr}
+.result{min-height:0}
+.body{padding:16px}
+.stat strong{font-size:22px}
+.photo.big{height:170px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+<div class="brand"><div class="logo" id="logo" title="แตะเพื่อเปลี่ยนรูปโปรไฟล์"><span id="logoFb">🐟</span></div><div><b>Pla Size</b><small>SMART MARINE MEASUREMENT</small></div></div>
+<div style="display:flex;align-items:center;gap:10px"><button class="smallbtn" id="bPoster">โหมดโปสเตอร์</button><span class="pill off" id="pill">● ยังไม่มีข้อมูล</span></div>
+</div></header>
+
+<div class="wrap shell">
+<nav class="nav">
+<button class="on" data-p="home"><span class="ic">🏠</span>หน้าหลัก</button>
+<button data-p="records"><span class="ic">📋</span>ข้อมูลรายตัว</button>
+<button data-p="summary"><span class="ic">📑</span>สรุปและส่งออก</button>
+<button data-p="species"><span class="ic">🔎</span>ชนิดสัตว์น้ำ</button>
+<button data-p="settings"><span class="ic">⚙️</span>ตั้งค่า / นำเข้า</button>
+<button data-p="about"><span class="ic">ℹ️</span>เกี่ยวกับ</button>
+</nav>
+
+<main>
+<section class="page on" id="p-home">
+<div class="hero"><div class="eyebrow">OVERVIEW</div><h1>วัดปุ๊บ เห็นผลทันที</h1><p>สรุปข้อมูลความยาวและน้ำหนักจากเครื่อง Pla Size เลือกไฟล์ข้อมูลที่เครื่องบันทึกเพื่อดูผล หรือเปิดหน้านี้จากเครื่องเพื่อดูค่าสด</p></div>
+<div class="layout">
+<div class="result" aria-live="off"><div class="result-top"><span class="result-label" id="lbl">ผลการวัดล่าสุด</span><span class="live off" id="livetag"></span></div><div id="latest"></div></div>
+<div class="stats" id="stats"></div>
+</div>
+<div class="historyhead"><div><h2>รายการล่าสุด</h2><p id="hcount"></p></div>
+<div class="history-actions"><button class="smallbtn" id="bUp2">เลือกไฟล์ CSV</button><button class="smallbtn devonly" id="bPull">ดึงข้อมูลจากเครื่อง</button></div></div>
+<div class="card tablewrap"><table class="table"><thead><tr><th>เวลา</th><th>ชนิดสัตว์น้ำ</th><th class="num">ความยาว</th><th class="num">น้ำหนัก</th></tr></thead><tbody id="hbody"></tbody></table></div>
+</section>
+
+<section class="page" id="p-records">
+<div class="hero"><div class="eyebrow">RECORDS</div><h1>ข้อมูลรายตัว</h1><p>ตรวจสอบข้อมูลที่เครื่องบันทึก แก้ชนิดที่เลือกผิด หรือลบแถวที่ไม่ต้องการ</p></div>
+<div class="historyhead"><div><h2>รายการทั้งหมด</h2><p id="rcount"></p></div>
+<div class="history-actions"><select class="sel" id="rf" style="width:auto;min-width:170px"></select><button class="smallbtn" id="bRaw2">ดาวน์โหลดข้อมูลรายตัว (CSV)</button><button class="smallbtn danger" id="bClear">ล้างข้อมูลทั้งหมด</button></div></div>
+<div class="card tablewrap"><table class="table"><thead><tr><th>#</th><th>เวลา</th><th>รอบ</th><th>รหัสชนิด</th><th class="num">ความยาว (ซม.)</th><th class="num">น้ำหนัก (ก.)</th><th></th></tr></thead><tbody id="rbody2"></tbody></table></div>
+<p class="hint">แก้ชนิดได้โดยแตะที่ช่องรหัสแล้วเลือกจากรายการ การแก้ชนิดมีผลกับหน้าสรุปทันที ข้อมูลรายตัวดาวน์โหลดไปทำกราฟต่อใน Excel ได้</p>
+</section>
+
+<section class="page" id="p-summary">
+<div class="hero"><div class="eyebrow">EXPORT</div><h1>สรุปรายชนิดตามรูปแบบกรมประมง</h1><p>ระบบนับจำนวน รวมน้ำหนัก และสร้างความถี่ความยาวให้อัตโนมัติ</p></div>
+<div id="warn"></div>
+<div class="card tablewrap"><table class="table"><thead><tr><th>รอบ</th><th>รหัส</th><th>ชื่อวิทยาศาสตร์</th><th>ชื่อสถิติกรม (ลำดับ)</th><th class="num">จำนวนตัว</th><th class="num">นน.วัดความยาว/นับ</th><th>นน.ไม่ได้วัด/นับ</th><th class="num">รวม = Raised</th><th>ความถี่ความยาว</th></tr></thead><tbody id="sbody"></tbody></table></div>
+<div class="btnrow">
+<button class="btn primary" id="bCopy">คัดลอกไปวางใน Excel</button>
+<button class="btn light" id="bCsv">ดาวน์โหลด CSV สรุป</button>
+<button class="btn" id="bRaw">ดาวน์โหลดข้อมูลรายตัว</button>
+<button class="btn" id="bShow">แสดงข้อความ CSV</button>
+</div>
+<p class="hint">คอลัมน์เรียงตามไฟล์กรมประมง 24 คอลัมน์ ช่องที่ระบบไม่รู้ (ประเภทสัตว์น้ำ ความยาว Raised หมายเหตุ) เว้นว่างไว้ ถ้าดาวน์โหลดไม่ได้ให้ใช้ปุ่มคัดลอกหรือแสดงข้อความ</p>
+<div id="fb"><textarea id="fbt" readonly></textarea><p class="hint">กดค้างในกล่องเพื่อเลือกทั้งหมด แล้วคัดลอกไปวาง</p></div>
+</section>
+
+<section class="page" id="p-species">
+<div class="hero"><div class="eyebrow">SPECIES</div><h1>ฐานข้อมูลชนิดสัตว์น้ำ</h1><p>ตารางรหัสชนิดและรูปถ่ายจริง รูปที่เพิ่มจะแสดงบนหน้าแรกเมื่อมีข้อมูลของชนิดนั้น</p></div>
+<div class="card"><div class="cardhead"><h2>เพิ่ม / แก้ไขชนิด</h2><p>รหัสเป็นตัวอักษรอังกฤษหรือตัวเลข 3-12 ตัว และต้องตรงกับที่เครื่องใช้ ถ้ารหัสมีอยู่แล้วจะเป็นการแก้ไขข้อมูลชนิดนั้น</p></div><div class="body">
+<div class="grid">
+<div class="field"><label for="nc">รหัสชนิด</label><input id="nc" maxlength="12" placeholder="เช่น RAKANA"></div>
+<div class="field"><label for="nt">ชื่อสถิติกรม (ไทย)</label><input id="nt" placeholder="เช่น ปลาลัง"></div>
+<div class="field"><label for="ns">ชื่อวิทยาศาสตร์</label><input id="ns" placeholder="เช่น Rastrelliger kanagurta"></div>
+<div class="field"><label for="no">ลำดับสถิติกรม</label><input id="no" type="number" placeholder="เช่น 102"></div>
+</div>
+<div class="btnrow">
+<button class="btn primary" id="bAddSp">บันทึกชนิด</button>
+<button class="btn light" id="bSpImp">นำเข้า CSV</button>
+<button class="btn light" id="bSpExp">ส่งออก CSV</button>
+<button class="btn devonly" id="bSpPush">ส่งรายการไปที่เครื่อง</button>
+<button class="btn devonly" id="bSpPull">ดึงรายการจากเครื่อง</button>
+<button class="btn" id="bSpReset">คืนค่าตั้งต้น</button>
+</div>
+<p class="hint">รายการที่แก้เก็บในเบราว์เซอร์ของอุปกรณ์นี้ ปุ่ม "ส่ง/ดึง" ใช้ได้เมื่อเปิดหน้านี้จากเครื่อง (http://192.168.4.1) เท่านั้น</p>
+</div></div>
+<div class="field" style="margin-bottom:12px"><input id="sq" placeholder="ค้นหา เช่น RAKANA, ปลาลัง, kanagurta" style="width:100%;height:46px;padding:0 14px"></div>
+<p class="hint" id="scount" style="margin:0 0 8px"></p>
+<div class="card tablewrap"><table class="table"><thead><tr><th>รูป</th><th>รหัส</th><th>ชื่อสถิติกรม</th><th>ชื่อวิทยาศาสตร์</th><th class="num">ลำดับ</th><th>จัดการ</th></tr></thead><tbody id="sprows"></tbody></table></div>
+<p class="hint">รูปที่เพิ่มในหน้านี้เก็บในเบราว์เซอร์ของอุปกรณ์นี้เท่านั้น ถ้าต้องการให้ทุกอุปกรณ์เห็น ให้กด "บันทึกไฟล์" แล้วนำไฟล์ไปไว้ในโฟลเดอร์ fish ข้างไฟล์ index.html (ชื่อไฟล์ เช่น RAKANA.jpg)</p>
+</section>
+
+<section class="page" id="p-settings">
+<div class="hero"><div class="eyebrow">SETTINGS</div><h1>ตั้งค่าและนำเข้าข้อมูล</h1><p>เลือกไฟล์ข้อมูลจากเครื่อง และกรอกข้อมูลเรือตัวอย่างสำหรับส่งออก</p></div>
+
+<div class="card"><div class="cardhead"><h2>นำเข้าไฟล์ข้อมูล</h2><p id="src">แหล่งข้อมูล: ยังไม่มีข้อมูล</p></div><div class="body">
+<div class="field"><label for="fi">เลือกไฟล์ CSV ที่เครื่องบันทึก (จาก SD Card)</label><input id="fi" type="file" accept=".csv,text/csv"></div>
+<p class="hint">หรือลากไฟล์มาวางที่ใดก็ได้ในหน้านี้ ไฟล์ต้องมีหัวคอลัมน์ time, round, species, length_cm, weight_g (ดูรายละเอียดในเมนู เกี่ยวกับ)</p>
+</div></div>
+
+<div class="card devonly"><div class="cardhead"><h2>เชื่อมต่อเครื่อง (Wi-Fi)</h2><p>ใช้เมื่อมือถือหรือคอมพิวเตอร์ต่อ Wi-Fi ของเครื่อง</p></div><div class="body">
+<div class="grid"><div class="field"><label for="ip">IP ของเครื่อง</label><input id="ip" value="192.168.4.1"></div></div>
+<div class="btnrow"><button class="btn primary" id="bPull2">ดึงข้อมูลจากเครื่อง</button></div>
+<p class="hint">ค่าสดและข้อมูลใหม่จะเข้าเองเมื่อเปิดหน้านี้จาก http://192.168.4.1 ขณะต่อ Wi-Fi ของเครื่อง (ชื่อ Wi-Fi ตามที่ตั้งไว้ในเครื่อง)</p>
+</div></div>
+
+<div class="card hostedonly"><div class="body"><p class="ab" style="margin:0">การเชื่อมต่อสดกับเครื่องใช้ได้เมื่อเปิดหน้านี้จากเครื่องเอง (http://192.168.4.1) เท่านั้น เพราะเบราว์เซอร์ไม่อนุญาตให้เว็บ https เชื่อมต่ออุปกรณ์ในเครือข่ายภายใน ถ้าอยู่ในหน้านี้ ให้เลือกไฟล์ CSV จาก SD Card แทน</p></div></div>
+
+<div class="card"><div class="cardhead"><h2>ข้อมูลเรือตัวอย่าง</h2><p>ข้อมูลที่เครื่องไม่รู้ ใช้ตอนส่งออกให้ตรงกับไฟล์กรม</p></div><div class="body">
+<div class="grid">
+<div class="field"><label for="pl">สถานที่</label><input id="pl" placeholder="เช่น แพ.อบจ.กระบี่"></div>
+<div class="field"><label for="tb">ตำบล</label><input id="tb"></div>
+<div class="field"><label for="am">อำเภอ</label><input id="am"></div>
+<div class="field"><label for="pv">จังหวัด</label><input id="pv"></div>
+<div class="field"><label for="gr">เครื่องมือ</label><input id="gr" placeholder="เช่น LPS"></div>
+<div class="field"><label for="gp">กลุ่มชนิดที่สุ่ม</label><input id="gp"></div>
+<div class="field"><label for="mo">เดือน</label><input id="mo" type="number" min="1" max="12"></div>
+<div class="field"><label for="yr">ปี (ค.ศ.)</label><input id="yr" type="number"></div>
+<div class="field"><label for="unit">หน่วยน้ำหนักในไฟล์กรม</label><select id="unit"><option value="g">กรัม</option><option value="kg">กิโลกรัม</option></select></div>
+<div class="field"><label for="bin">การปัดชั้นความยาว</label><select id="bin"><option value="floor">ปัดลง (9.7 เป็น 9.5)</option><option value="round">ปัดใกล้สุด (9.8 เป็น 10)</option></select></div>
+</div>
+</div></div>
+
+<div class="card"><div class="cardhead"><h2>รอบการเก็บ (เรือตัวอย่าง)</h2><p>รหัสเรือสร้างอัตโนมัติจากปี เดือน และรอบ แก้ไขได้</p></div>
+<div class="tablewrap"><table class="table"><thead><tr><th>รอบ</th><th class="num">จำนวนตัว</th><th>รหัสเรือตัวอย่าง</th><th>นน.ของกลุ่มชนิด</th><th>นน.สุ่มจากกลุ่ม</th></tr></thead><tbody id="rrows"></tbody></table></div></div>
+</section>
+
+<section class="page" id="p-about">
+<div class="hero"><div class="eyebrow">ABOUT</div><h1>เกี่ยวกับ Pla Size</h1><p>การพัฒนาเครื่องมือประเมินความยาวและน้ำหนักปลาทะเลอัจฉริยะ เพื่ออำนวยความสะดวกในการเก็บข้อมูลสถิติการประมง</p></div>
+<div class="card"><div class="cardhead"><h2>เว็บนี้ทำอะไร</h2></div><div class="body">
+<p class="ab">เว็บนี้รับไฟล์ข้อมูลที่เครื่อง Pla Size บันทึกไว้ (ชนิด ความยาว และน้ำหนักของสัตว์น้ำรายตัว) แล้วสรุปเป็นตารางรายชนิดตามรูปแบบสถิติการประมง ตรวจความผิดปกติของข้อมูล และส่งออกไปใช้ใน Excel ได้</p>
+<ol class="steps">
+<li>วัดสัตว์น้ำด้วยเครื่อง Pla Size เครื่องบันทึกข้อมูลเป็นไฟล์ CSV</li>
+<li>เปิดเว็บนี้ แล้วเลือกไฟล์ CSV หรือลากไฟล์มาวาง</li>
+<li>ตรวจสอบข้อมูล ดูสรุปรายชนิด แล้วคัดลอกหรือดาวน์โหลดไปใช้ต่อ</li>
+</ol>
+<p class="hint">ข้อมูลที่คุณเลือกถูกประมวลผลในเบราว์เซอร์ของคุณเท่านั้น ไม่ถูกส่งไปเก็บที่เซิร์ฟเวอร์</p>
+</div></div>
+<div class="card"><div class="cardhead"><h2>คุณสมบัติของเครื่อง</h2></div><div class="body">
+<ul class="feat">
+<li>วัดความยาวด้วยกล้องอัตโนมัติ</li>
+<li>ชั่งน้ำหนักจริงรายตัวด้วย Load Cell</li>
+<li>บันทึกเป็นไฟล์ CSV อัตโนมัติ</li>
+<li>ดูผลสดผ่านหน้าเว็บเมื่อเชื่อมต่อ Wi-Fi ของเครื่อง</li>
+</ul>
+</div></div>
+<div class="card"><div class="cardhead"><h2>รูปแบบไฟล์ข้อมูลที่รองรับ</h2><p>ไฟล์ CSV มีบรรทัดแรกเป็นหัวคอลัมน์ตามนี้ (ลำดับสลับได้)</p></div>
+<div class="tablewrap"><table class="table"><thead><tr><th>คอลัมน์</th><th>ความหมาย</th></tr></thead><tbody>
+<tr><td><b>time</b></td><td>วันเวลาที่บันทึก (ไม่บังคับ)</td></tr>
+<tr><td><b>round</b></td><td>รอบการเก็บ เช่น 1, 2 (ไม่บังคับ ถ้าว่างถือเป็นรอบ 1)</td></tr>
+<tr><td><b>species</b></td><td>รหัสชนิดสัตว์น้ำ 6 ตัวอักษร ตามรหัสของกรมประมง</td></tr>
+<tr><td><b>length_cm</b></td><td>ความยาว หน่วยเซนติเมตร (เว้นว่างได้ถ้าไม่ได้วัดความยาว)</td></tr>
+<tr><td><b>weight_g</b></td><td>น้ำหนัก หน่วยกรัม</td></tr>
+</tbody></table></div></div>
+<!-- ใส่ชื่อทีมหรือช่องทางติดต่อได้ที่นี่ เช่น
+<div class="card"><div class="cardhead"><h2>ผู้พัฒนา</h2></div><div class="body"><p class="ab">ชื่อโรงเรียน / ชื่อทีม / อีเมล</p></div></div>
+-->
+</section>
+</main>
+</div>
+
+<datalist id="spl"></datalist>
+<input type="file" id="pf" accept="image/*" tabindex="-1" style="position:fixed;left:-9999px;top:0;opacity:0">
+<input type="file" id="lf" accept="image/*" tabindex="-1" style="position:fixed;left:-9999px;top:0;opacity:0">
+<input type="file" id="spf" accept=".csv,text/csv" tabindex="-1" style="position:fixed;left:-9999px;top:0;opacity:0">
+<input type="file" id="fh" accept=".csv,text/csv" tabindex="-1" style="position:fixed;left:-9999px;top:0;opacity:0">
+<div class="toast" id="toast"></div>
+
+<script>
+const HOSTED=location.protocol==='https:';
+if(HOSTED)document.body.classList.add('hosted');
+
+/* ---------- ภาพประกอบเริ่มต้น (ใช้เมื่อยังไม่ได้เพิ่มรูปถ่ายจริง) ---------- */
+const FISH='<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6fc0"/><stop offset=".45" stop-color="#bcd6ee"/><stop offset="1" stop-color="#f4f9ff"/></linearGradient></defs><path d="M150 50 L196 22 Q186 50 196 78 Z" fill="#7fb0e0"/><path d="M70 28 Q90 8 112 26 Z" fill="#5b93d1"/><path d="M80 74 Q92 92 108 76 Z" fill="#8fbbe6"/><ellipse cx="90" cy="50" rx="68" ry="28" fill="url(#fg)" stroke="#5b8fcb" stroke-width="1.5"/><path d="M46 30 Q40 50 46 70" stroke="#5b8fcb" fill="none" stroke-width="2"/><circle cx="34" cy="44" r="7.5" fill="#fff" stroke="#3f6fa8" stroke-width="1.5"/><circle cx="33" cy="44" r="4" fill="#0b2a5b"/><path d="M22 54 Q27 58 33 56" stroke="#3f6fa8" fill="none" stroke-width="1.5"/></svg>';
+const SQUID='<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd3e6"/><stop offset="1" stop-color="#e86ea3"/></linearGradient></defs><path d="M60 50 Q110 14 190 46 Q110 86 60 50 Z" fill="url(#sg)" stroke="#c0568a" stroke-width="1.5"/><path d="M170 40 L198 28 L190 50 Z" fill="#f08cb5"/><path d="M60 46 Q36 36 14 40 M60 50 Q34 50 12 52 M60 54 Q36 64 14 64 M60 48 Q40 28 22 28 M60 52 Q40 72 24 74" stroke="#e86ea3" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="80" cy="44" r="5" fill="#fff" stroke="#c0568a"/><circle cx="79" cy="44" r="2.5" fill="#0b2a5b"/></svg>';
+const CRAB='<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9d8a"/><stop offset="1" stop-color="#e5483a"/></linearGradient></defs><path d="M62 64 L30 78 M64 72 L38 92 M138 64 L170 78 M136 72 L162 92" stroke="#c9382b" stroke-width="4" stroke-linecap="round"/><path d="M66 42 Q40 36 34 14 Q56 16 70 34 Z" fill="#e5483a"/><path d="M134 42 Q160 36 166 14 Q144 16 130 34 Z" fill="#e5483a"/><ellipse cx="100" cy="58" rx="42" ry="28" fill="url(#cg)" stroke="#c9382b" stroke-width="2"/><circle cx="88" cy="36" r="4" fill="#fff"/><circle cx="112" cy="36" r="4" fill="#fff"/><circle cx="88" cy="36" r="2" fill="#0b2a5b"/><circle cx="112" cy="36" r="2" fill="#0b2a5b"/></svg>';
+
+const SPT=`RAKANA|Rastrelliger kanagurta|ปลาลัง|102
+RABRAC|Rastrelliger brachysoma|ปลาทู|101
+RAFAUG|Rastrelliger faughni|ปลาทู|101
+SEBOOP|Selar boops|ปลาสีกุนตาโต|112
+SECRME|Selar crumenophthalmus|ปลาสีกุนตาโต|112
+SAGIBB|Sardinella gibbosa|ปลาหลังเขียว|115
+DUACUT|Dussumieria acuta|ปลาหลังเขียว|115
+SAFIMB|Sardinella fimbriata|ปลาหลังเขียว|115
+AMSIRM|Amblygaster sirm|ปลาหลังเขียว|115
+HEQUAD|Herklotsichthys quadrimaculatus|ปลาหลังเขียว|115
+STINDI|Stolephorus indicus|ปลากะตัก|116
+ENHETE|Encrasicholina heteroloba|ปลากะตัก|116
+CAMALA|Carangoides malabaricus|ปลาแข้งไก่|110
+MECORD|Megalaspis cordyla|ปลาแข้งไก่|110
+LULUTJ|Lutjanus lutjanus|ปลากะพงแดง|206
+PAHEPT|Parupeneus heptacanthus|ปลาเลยหน้าดิน|301
+UPSULP|Upeneus sulphureus|ปลาเลยหน้าดิน|301
+SICANA|Siganus canaliculatus|ปลาเลยหน้าดิน|301
+ALMONO|Aluterus monoceros|ปลาเลยหน้าดิน|301
+GAMINU|Gazza minuta|ปลาเลยหน้าดิน|301
+LASPAD|Lagocephalus spadiceus|ปลาเลยหน้าดิน|301
+SPPUTN|Sphyraena putnamae|ปลาน้ำดอกไม้|120
+SPOBTU|Sphyraena obtusata|ปลาน้ำดอกไม้|120
+ALMELA|Alepes melanoptera|ปลาสีกุน|111
+ATMATE|Atule mate|ปลาสีกุน|111
+SELEPT|Selaroides leptolepis|ปลาสีกุน|111
+THRSPP|Thryssa spp.|ปลาเลยผิวน้ำ|302
+PTCHRY|Pterocaesio chrysozona|ปลาเลยผิวน้ำ|302
+CACAER|Caesio caerulaurea|ปลาเลยผิวน้ำ|302
+CACUNI|Caesio cuning|ปลาเลยผิวน้ำ|302
+RACANA|Rachycentron canadum|ปลาเลยผิวน้ำ|302
+EUPSPP|Euprymna spp.|หมึกกล้วย|701
+URCHIN|Uroteuthis chinensis|หมึกกล้วย|701
+URDUVA|Uroteuthis duvaucelii|หมึกกล้วย|701
+SELESS|Sepioteuthis lessoniana|หมึกหอม|704
+LEOBLO|Equulites oblongus|ปลาเป็ด|401
+EQSTER|Photolateralis stercorarius|ปลาเป็ด|401
+SEINSI|Secutor insidiator|ปลาเป็ด|401
+PHBIND|Photopectoralis bindus|ปลาเป็ด|401
+EQLEUC|Equulites leuciscus|ปลาเป็ด|401
+ATHDAE|Atherinidae|ปลาเป็ด|401
+DIBALT|Dipterygonotus balteatus|ปลาเป็ด|401
+APODAE|Apogonidae|ปลาเป็ด|401
+CRYSPP|Cypselurus spp.|ปลาเป็ด|401
+PHAURE|Photopectoralis aureus|ปลาเป็ด|401
+CHFERI|Charybdis feriatus|ปูอื่นๆ|603
+DEMARU|Decapterus maruadsi|ปลาทูแขก|109
+DEMACR|Decapterus macrosoma|ปลาทูแขก|109
+EUAFFI|Euthynnus affinis|ปลาโอลาย|106
+AUTHAZ|Auxis thazard|ปลาโอแกลบ|107
+SCGUTT|Scomberomorus guttatus|ปลาอินทรี|103
+CHDORA|Chirocentrus dorab|ปลาดาบลาว|104
+PRTAYE|Priacanthus tayenus|ปลาตาโต|208
+SAUNDO|Saurida undosquamis|ปลาปากคม|204`;
+const species={};
+SPT.split('\n').forEach(l=>{const p=l.split('|');species[p[0]]={code:p[0],scientific:p[1],thai:p[2],order:p[3]};});
+const HEAD=['รหัสเรือตัวอย่าง','สถานที่','ตำบล','อำเภอ','จังหวัด','เครื่องมือ','ประเภทสัตว์น้ำ','กลุ่มชนิดที่สุ่ม','นน.ของกลุ่มชนิด','นน.สุ่มจากกลุ่ม','ชนิดสัตว์น้ำ','ชื่อวิทย์','สัตว์น้ำ(ชื่อสถิติกรม)','ลำดับที่(สถิติกรม)','นน.วัดความยาว/นับ','นน.ไม่ได้วัด/นับ','รวม นน.สุ่ม(รายชนิด)','นน.Raised','จำนวนตัวที่วัด/นับ','ความถี่ความยาว','ความยาว Raised','หมายเหตุ','month','year'];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nameOf=c=>species[c]?species[c].thai:'ไม่รู้จักชนิด';
+const iconOf=c=>{const s=species[c];if(!s)return '🐟';const o=+s.order;return (o>=700&&o<800)?'🦑':((o>=600&&o<700)?'🦀':'🐟');};
+const illus=c=>{const s=species[c];const o=s?+s.order:0;return (o>=700&&o<800)?SQUID:((o>=600&&o<700)?CRAB:FISH);};
+const g=id=>$(id).value.trim();
+const UF=()=>$('unit').value==='kg'?0.001:1;
+const DP=()=>UF()===1?1:3;
+const bin=l=>$('bin').value==='round'?Math.round(l/0.5)*0.5:Math.floor(l/0.5+1e-9)*0.5;
+
+let records=[],rounds={},unm={},summary=[],live=null,connected=false,srcName='ยังไม่มีข้อมูล',clearArm=false,clearTimer=null;
+let devN=0,synced=false,syncing=false,again=false,lastCount=null,failN=0;
+const photos={},missing=new Set();
+let photoVer=0,idb=null,pendingCode='',lastKey='';
+const POLL_MS=400;
+
+function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2600);}
+
+/* ---------- รูปถ่ายจริง ---------- */
+function idbOpen(){
+  return new Promise(res=>{
+    let done=false;const fin=v=>{if(!done){done=true;res(v);}};
+    setTimeout(()=>fin(false),1500);
+    try{
+      const r=indexedDB.open('aquascale',1);
+      r.onupgradeneeded=()=>{r.result.createObjectStore('photos');};
+      r.onsuccess=()=>{idb=r.result;fin(true);};
+      r.onerror=()=>fin(false);
+      r.onblocked=()=>fin(false);
+    }catch(e){fin(false);}
+  });
+}
+function idbLoadAll(){
+  return new Promise(res=>{
+    if(!idb){res();return;}
+    try{
+      const req=idb.transaction('photos','readonly').objectStore('photos').openCursor();
+      req.onsuccess=()=>{const c=req.result;if(c){photos[c.key]={blob:c.value,url:URL.createObjectURL(c.value)};c.continue();}else res();};
+      req.onerror=()=>res();
+    }catch(e){res();}
+  });
+}
+function idbPut(code,blob){if(!idb)return;try{idb.transaction('photos','readwrite').objectStore('photos').put(blob,code);}catch(e){}}
+function idbDel(code){if(!idb)return;try{idb.transaction('photos','readwrite').objectStore('photos').delete(code);}catch(e){}}
+
+function baseURL(){return location.protocol==='http:'?'':'http://'+(g('ip')||'192.168.4.1');}
+function photoSrc(c){
+  if(photos[c])return photos[c].url;
+  if(missing.has(c))return '';
+  return 'fish/'+encodeURIComponent(c)+'.jpg';
+}
+function photoFail(el){
+  const c=el.dataset.c;
+  if(!photos[c])missing.add(c);
+  el.remove();
+}
+function photoHTML(c,size){
+  const s=c?photoSrc(c):'';
+  const inner=(size==='big')?illus(c):iconOf(c);
+  return '<div class="photo '+size+'"><span class="ph">'+inner+'</span>'+(s?'<img loading="lazy" alt="" data-c="'+esc(c)+'" src="'+esc(s)+'" onload="this.classList.add(\'ok\')" onerror="photoFail(this)">':'')+'</div>';
+}
+function resizeToBlob(file,max){
+  return new Promise((res,rej)=>{
+    const img=new Image(),u=URL.createObjectURL(file);
+    img.onload=()=>{
+      const k=Math.min(1,max/Math.max(img.width,img.height));
+      const cv=document.createElement('canvas');
+      cv.width=Math.max(1,Math.round(img.width*k));cv.height=Math.max(1,Math.round(img.height*k));
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+      URL.revokeObjectURL(u);
+      cv.toBlob(b=>b?res(b):rej(new Error('แปลงรูปไม่สำเร็จ')),'image/jpeg',0.85);
+    };
+    img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('เปิดรูปนี้ไม่ได้'));};
+    img.src=u;
+  });
+}
+function pickPhoto(c){pendingCode=c;$('pf').value='';$('pf').click();}
+function dlBlob(name,blob){
+  try{
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  }catch(e){toast('ดาวน์โหลดไม่ได้ในหน้านี้');}
+}
+
+/* ---------- เมนู ---------- */
+const pages=['home','records','summary','species','settings','about'];
+function go(p){
+  pages.forEach(x=>$('p-'+x).classList.toggle('on',x===p));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  window.scrollTo(0,0);
+}
+document.querySelector('.nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.p)go(b.dataset.p);});
+
+function setPill(){
+  const p=$('pill');
+  if(connected){p.className='pill on';p.textContent='● เชื่อมต่อเครื่องแล้ว';}
+  else if(records.length){p.className='pill';p.textContent='● ข้อมูลจากไฟล์ '+records.length+' รายการ';}
+  else{p.className='pill off';p.textContent='● ยังไม่มีข้อมูล';}
+}
+
+/* ---------- นำเข้าข้อมูล ---------- */
+function parseCSV(text){
+  text=text.replace(/^\uFEFF/,'').trim();
+  const lines=text.split(/\r?\n/).filter(l=>l.trim());
+  if(!lines.length)return [];
+  const head=lines[0].split(',').map(s=>s.trim().replace(/^"|"$/g,'').toLowerCase());
+  const iT=head.indexOf('time'),iR=head.indexOf('round'),iS=head.indexOf('species'),iL=head.indexOf('length_cm'),iW=head.indexOf('weight_g');
+  if(iS<0||iW<0)throw new Error('ไม่พบคอลัมน์ species และ weight_g ในไฟล์');
+  return lines.slice(1).map(l=>{
+    const c=l.split(',').map(s=>s.trim().replace(/^"|"$/g,''));
+    const len=iL>=0?parseFloat(c[iL]):NaN,w=parseFloat(c[iW]);
+    return {time:iT>=0?(c[iT]||''):'',round:(iR>=0&&c[iR])?c[iR]:'1',species:(c[iS]||'').toUpperCase(),length:isNaN(len)?null:len,weight:isNaN(w)?null:w};
+  }).filter(r=>r.species);
+}
+
+function loadCSV(text,name){
+  let rows;
+  try{rows=parseCSV(text);}catch(e){toast(e.message);return;}
+  if(!rows.length){toast('ไฟล์ไม่มีข้อมูล');return;}
+  records=rows;srcName=name;devN=0;
+  refresh(true);
+  toast('โหลดข้อมูล '+records.length+' รายการแล้ว');
+}
+function readFile(f){
+  if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>loadCSV(String(r.result),f.name);
+  r.onerror=()=>toast('อ่านไฟล์ไม่ได้');
+  r.readAsText(f);
+}
+
+async function syncDevice(replace,silent){
+  if(syncing){again=true;return;}
+  syncing=true;
+  try{
+    const r=await fetch(baseURL()+'/data.csv',{cache:'no-store'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const rows=parseCSV(await r.text());
+    if(replace||rows.length<devN){
+      records=rows;devN=rows.length;srcName='เครื่อง Pla Size (Wi-Fi)';refresh(true);
+    }else if(rows.length>devN){
+      records=records.concat(rows.slice(devN));devN=rows.length;srcName='เครื่อง Pla Size (Wi-Fi)';refresh(false);
+    }
+    if(!silent)toast('ดึงข้อมูล '+rows.length+' รายการแล้ว');
+  }catch(e){
+    if(!silent)toast('ดึงข้อมูลไม่สำเร็จ ต้องต่อ Wi-Fi ของเครื่อง และเปิดหน้านี้จาก http://192.168.4.1');
+  }
+  synced=true;syncing=false;
+  if(again){again=false;syncDevice(false,true);}
+}
+
+async function pollOnce(){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),1500);
+  try{
+    const r=await fetch(baseURL()+'/live',{cache:'no-store',signal:c.signal});
+    if(!r.ok)throw new Error('http');
+    const j=await r.json();
+    live={species:String(j.species||'').toUpperCase(),length:parseFloat(j.length),weight:parseFloat(j.weight),count:(typeof j.count==='number'?j.count:null),stable:(typeof j.stable==='boolean'?j.stable:undefined)};
+    failN=0;connected=true;
+    if(live.count!==null&&(!synced||live.count!==lastCount)){lastCount=live.count;syncDevice(!synced,true);}
+  }catch(e){
+    failN++;
+    if(failN>=3){connected=false;live=null;}
+  }
+  clearTimeout(t);
+}
+
+async function loop(){
+  try{await pollOnce();setPill();renderLatest();}catch(e){}
+  setTimeout(loop,POLL_MS);
+}
+
+/* ---------- ประมวลผล ---------- */
+function defBoat(r){return 'AP'+g('yr')+String(g('mo')).padStart(2,'0')+String(r).padStart(3,'0');}
+
+function build(){
+  const m=new Map();
+  records.forEach(r=>{
+    const k=r.round+'|'+r.species;
+    if(!m.has(k))m.set(k,{k:k,round:r.round,sp:r.species,n:0,w:0,L:[]});
+    const o=m.get(k);o.n++;
+    if(r.weight>0)o.w+=r.weight;
+    if(r.length!=null&&r.length>0)o.L.push(r.length);
+  });
+  summary=[...m.values()];
+}
+
+function refresh(reset){
+  build();
+  if(reset){rounds={};unm={};}
+  [...new Set(records.map(r=>r.round))].forEach(r=>{if(!rounds[r])rounds[r]={boat:defBoat(r),g:'',s:'',auto:true};});
+  renderAll();
+}
+
+function freq(L){
+  if(!L.length)return '';
+  const b=L.map(bin),mn=Math.min(...b),mx=Math.max(...b);
+  const c=Array(Math.round((mx-mn)/0.5)+1).fill(0);
+  b.forEach(x=>c[Math.round((x-mn)/0.5)]++);
+  return '0.5,'+mn+','+c.map(v=>v||'').join(',')+',';
+}
+
+/* ---------- แสดงผล ---------- */
+function latestObj(){
+  if(connected&&live){
+    let c=live.species;if(c==='-')c='';
+    return {code:c,length:isFinite(live.length)?live.length:null,weight:isFinite(live.weight)?live.weight:null,stable:live.stable,fromLive:true};
+  }
+  const r=records[records.length-1];
+  return r?{code:r.species,length:r.length,weight:r.weight,fromLive:false}:null;
+}
+
+const rowHTML=r=>'<tr><td>'+(esc(r.time)||'—')+'</td><td><div class="sc">'+photoHTML(r.species,'sm')+'<div class="species-cell"><b>'+esc(nameOf(r.species))+'</b><small>'+esc(r.species)+'</small></div></div></td><td class="num">'+(r.length==null?'—':r.length.toFixed(1)+' ซม.')+'</td><td class="num">'+(r.weight==null?'—':r.weight.toFixed(1)+' ก.')+'</td></tr>';
+
+function renderLatest(){
+  const L=latestObj();
+  const key=L?(L.code+'|'+L.fromLive+'|'+photoVer):'none|'+photoVer;
+  if(key!==lastKey){
+    lastKey=key;
+    if(!L){
+      $('latest').innerHTML='<div class="placeholder"><div class="big">📂</div><b>เริ่มต้นใช้งาน</b><span>เลือกไฟล์ CSV ที่เครื่อง Pla Size บันทึกไว้ หรือลากไฟล์มาวางในหน้านี้</span><button class="btn wh upbtn" style="margin-top:14px">เลือกไฟล์ CSV</button><span class="mono">time,round,species,length_cm,weight_g</span></div>';
+    }else{
+      const s=species[L.code];
+      $('latest').innerHTML=photoHTML(L.code,'big')
+        +'<h3 class="fishname">'+esc(L.code?(s?s.thai:'ไม่รู้จักชนิด'):'ยังไม่ได้เลือกชนิด')+'</h3>'
+        +'<div class="latin">'+esc(s?s.scientific:(L.code?'ไม่อยู่ในตารางรหัสชนิด':'เลือกชนิดที่เครื่อง'))+'</div>'
+        +'<span class="code">'+esc(L.code||'—')+'</span><span class="stab" id="lvSt"></span>'
+        +'<div class="measurements"><div class="metric"><small>ความยาว</small><strong><span id="lvL">—</span> <em>ซม.</em></strong></div><div class="metric"><small>น้ำหนัก</small><strong><span id="lvW">—</span> <em>กรัม</em></strong></div></div>'
+        +'<div class="resultnote">ลำดับสถิติกรมประมง: '+(s?esc(s.order):'—')+(L.code?' · <button class="smallbtn up2" data-c="'+esc(L.code)+'">เพิ่ม/เปลี่ยนรูปชนิดนี้</button>':'')+'</div>';
+    }
+  }
+  const lt=$('livetag'),lb=$('lbl');
+  if(!L){lt.className='live off';lt.innerHTML='<i></i> รอข้อมูล';lb.textContent='ผลการวัดล่าสุด';return;}
+  lt.className='live'+(L.fromLive?'':' off');
+  lt.innerHTML='<i></i> '+(L.fromLive?'เรียลไทม์':'รายการล่าสุดที่บันทึก');
+  lb.textContent=L.fromLive?'ผลการวัดสด':'ผลการวัดล่าสุด';
+  const a=$('lvL'),b=$('lvW'),st=$('lvSt');
+  const empty=v=>v==null||(L.fromLive&&v<=0);
+  if(a)a.textContent=empty(L.length)?'—':L.length.toFixed(1);
+  if(b)b.textContent=empty(L.weight)?'—':L.weight.toFixed(1);
+  if(st){
+    if(L.fromLive&&typeof L.stable==='boolean'){st.className='stab '+(L.stable?'ok':'busy');st.textContent=L.stable?'ค่านิ่งแล้ว ✓':'กำลังอ่านค่า...';}
+    else{st.className='stab';st.textContent='';}
+  }
+}
+
+function renderHome(){
+  renderLatest();
+  const n=records.length,none=!n,sp=new Set(records.map(r=>r.species)).size;
+  const wsum=records.reduce((a,r)=>a+(r.weight>0?r.weight:0),0);
+  const ls=records.filter(r=>r.length>0),lm=ls.length?ls.reduce((a,r)=>a+r.length,0)/ls.length:0;
+  const wt=wsum>=1000?[(wsum/1000).toFixed(2),'กก.']:[wsum.toFixed(0),'ก.'];
+  const st=[
+    ['📦','จำนวนที่วัด',none?'—':n.toLocaleString('th-TH'),none?'':'ตัว'],
+    ['🐟','จำนวนชนิด',none?'—':sp,none?'':'ชนิด'],
+    ['⚖️','น้ำหนักรวม',none?'—':wt[0],none?'':wt[1]],
+    ['📏','ความยาวเฉลี่ย',lm?lm.toFixed(1):'—',lm?'ซม.':'']
+  ];
+  $('stats').innerHTML=st.map(x=>'<div class="stat"><div class="sic">'+x[0]+'</div><small>'+x[1]+'</small><strong>'+x[2]+' <em>'+x[3]+'</em></strong></div>').join('');
+  $('hcount').textContent=n?('ทั้งหมด '+n+' รายการ · แสดง 10 รายการล่าสุด'):'ยังไม่มีรายการ';
+  const rec=records.slice(-10).reverse();
+  $('hbody').innerHTML=rec.length?rec.map(rowHTML).join(''):'<tr><td colspan="4" class="emptyrow">ยังไม่มีข้อมูล · เลือกไฟล์ CSV เพื่อเริ่มต้น</td></tr>';
+}
+
+function renderRecords(){
+  const sps=[...new Set(records.map(r=>r.species))].sort();
+  const cur=$('rf').value;
+  $('rf').innerHTML='<option value="">ทุกชนิด</option>'+sps.map(c=>'<option value="'+esc(c)+'"'+(c===cur?' selected':'')+'>'+esc(nameOf(c))+' · '+esc(c)+'</option>').join('');
+  const f=$('rf').value,idx=[];
+  records.forEach((r,i)=>{if(!f||r.species===f)idx.push(i);});
+  const show=idx.slice(-100).reverse();
+  $('rcount').textContent=idx.length?('พบ '+idx.length+' รายการ · แสดง '+show.length+' รายการล่าสุด'):'ยังไม่มีรายการ';
+  $('rbody2').innerHTML=show.length?show.map(i=>{
+    const r=records[i];
+    return '<tr><td>'+(i+1)+'</td><td>'+(esc(r.time)||'—')+'</td><td>'+esc(r.round)+'</td><td><input class="sp" list="spl" value="'+esc(r.species)+'" data-i="'+i+'"></td><td class="num">'+(r.length==null?'—':r.length.toFixed(1))+'</td><td class="num">'+(r.weight==null?'—':r.weight.toFixed(1))+'</td><td><button class="smallbtn del" data-i="'+i+'">ลบ</button></td></tr>';
+  }).join(''):'<tr><td colspan="7" class="emptyrow">ยังไม่มีข้อมูล</td></tr>';
+}
+
+function renderWarn(){
+  const w=[],unk={};
+  records.forEach(r=>{if(!species[r.species])unk[r.species]=(unk[r.species]||0)+1;});
+  Object.keys(unk).forEach(c=>w.push(['bad','รหัสชนิด "'+c+'" ไม่อยู่ในตาราง ('+unk[c]+' ตัว) แก้ได้ที่เมนู ข้อมูลรายตัว']));
+  records.forEach((r,i)=>{
+    if(!(r.weight>0))w.push(['bad','รายการที่ '+(i+1)+': น้ำหนักว่างหรือไม่เป็นบวก ('+r.species+')']);
+    if(r.length!=null&&(r.length<2||r.length>120))w.push(['bad','รายการที่ '+(i+1)+': ความยาว '+r.length+' ซม. ผิดปกติ ('+r.species+')']);
+  });
+  const seen=new Set();
+  records.forEach((r,i)=>{
+    if(!r.time)return;
+    const k=[r.time,r.species,r.length,r.weight].join('|');
+    if(seen.has(k))w.push(['warn','รายการที่ '+(i+1)+': ข้อมูลซ้ำกับรายการก่อนหน้า (อาจกดบันทึกซ้ำ)']);
+    seen.add(k);
+  });
+  const by={};
+  records.forEach((r,i)=>{if(r.length>0&&r.weight>0){(by[r.species]=by[r.species]||[]).push({i:i,k:r.weight/Math.pow(r.length,3),r:r});}});
+  Object.keys(by).forEach(sp=>{
+    const a=by[sp];if(a.length<8)return;
+    const ks=a.map(x=>x.k).sort((x,y)=>x-y),med=ks[Math.floor(ks.length/2)];
+    a.forEach(x=>{const q=x.k/med;if(q>1.6||q<0.4)w.push(['warn','รายการที่ '+(x.i+1)+': '+sp+' ยาว '+x.r.length+' ซม. หนัก '+x.r.weight+' ก. ไม่สัมพันธ์กับตัวอื่นของชนิดเดียวกัน']);});
+  });
+  summary.forEach(o=>{if(o.L.length>0&&o.L.length<o.n)w.push(['warn',o.sp+' (รอบ '+o.round+'): มีความยาวเพียง '+o.L.length+' จาก '+o.n+' ตัว ความถี่ความยาวจะรวมไม่ครบ']);});
+  if(records.length&&(!g('pl')||!g('pv')))w.push(['warn','ยังไม่ได้กรอกสถานที่หรือจังหวัดในเมนู ตั้งค่า / นำเข้า']);
+  const shown=w.slice(0,12).map(x=>'<div class="warn'+(x[0]==='bad'?' bad':'')+'">'+esc(x[1])+'</div>').join('');
+  const more=w.length>12?'<div class="warn">และอีก '+(w.length-12)+' รายการ</div>':'';
+  $('warn').innerHTML=records.length?(w.length?shown+more:'<div class="warn good">ไม่พบข้อควรตรวจ</div>'):'';
+}
+
+function renderSummary(){
+  renderWarn();
+  const f=UF(),dp=DP();
+  $('sbody').innerHTML=summary.length?summary.map((o,i)=>{
+    const s=species[o.sp],u=unm[o.k]||0,wm=+(o.w*f).toFixed(dp);
+    return '<tr'+(s?'':' class="bad"')+'><td>'+esc(o.round)+'</td><td><b>'+esc(o.sp)+'</b></td><td>'+(s?esc(s.scientific):'ไม่รู้จัก')+'</td><td>'+(s?esc(s.thai)+' ('+esc(s.order)+')':'-')+'</td><td class="num">'+o.n+'</td><td class="num">'+wm+'</td><td><input class="unm" type="number" step="any" min="0" data-i="'+i+'" value="'+(u||'')+'" style="width:100px"></td><td class="num tot">'+(+(wm+u).toFixed(dp))+'</td><td class="freq">'+esc(freq(o.L))+'</td></tr>';
+  }).join(''):'<tr><td colspan="9" class="emptyrow">ยังไม่มีข้อมูล</td></tr>';
+}
+
+function renderSpecies(){
+  const q=$('sq').value.trim().toLowerCase();
+  const arr=Object.values(species).filter(s=>!q||(s.code+' '+s.thai+' '+s.scientific).toLowerCase().includes(q));
+  $('scount').textContent='แสดง '+arr.length+' จาก '+Object.keys(species).length+' ชนิด';
+  $('sprows').innerHTML=arr.length?arr.map(s=>{
+    const has=!!photos[s.code],c=esc(s.code);
+    return '<tr><td>'+photoHTML(s.code,'sm')+'</td><td><b>'+c+'</b></td><td>'+esc(s.thai)+'</td><td><i>'+esc(s.scientific)+'</i></td><td class="num">'+esc(s.order)+'</td><td><button class="smallbtn up" data-c="'+c+'">'+(has?'เปลี่ยนรูป':'เพิ่มรูป')+'</button>'+(has?' <button class="smallbtn sv" data-c="'+c+'">บันทึกไฟล์</button> <button class="smallbtn danger rm" data-c="'+c+'">ลบรูป</button>':'')+' <button class="smallbtn ed" data-c="'+c+'">แก้ไข</button> <button class="smallbtn danger dsp" data-c="'+c+'">ลบชนิด</button></td></tr>';
+  }).join(''):'<tr><td colspan="6" class="emptyrow">ไม่พบชนิดที่ค้นหา</td></tr>';
+}
+
+function renderRounds(){
+  const present=new Set(records.map(r=>r.round));
+  const ks=Object.keys(rounds).filter(r=>present.has(r));
+  $('rrows').innerHTML=ks.length?ks.map(r=>{
+    const R=rounds[r],n=records.filter(x=>x.round===r).length;
+    return '<tr><td>'+esc(r)+'</td><td class="num">'+n+'</td><td><input data-r="'+esc(r)+'" data-f="boat" value="'+esc(R.boat)+'"></td><td><input type="number" step="any" data-r="'+esc(r)+'" data-f="g" value="'+esc(R.g)+'"></td><td><input type="number" step="any" data-r="'+esc(r)+'" data-f="s" value="'+esc(R.s)+'"></td></tr>';
+  }).join(''):'<tr><td colspan="5" class="emptyrow">ยังไม่มีข้อมูล</td></tr>';
+  $('src').textContent='แหล่งข้อมูล: '+srcName+(records.length?' · '+records.length+' รายการ · '+present.size+' รอบ':'');
+}
+
+function renderAll(){renderHome();renderRecords();renderSummary();renderSpecies();renderRounds();setPill();}
+
+/* ---------- ส่งออก ---------- */
+function outRows(){
+  const f=UF(),dp=DP();
+  return summary.map(o=>{
+    const s=species[o.sp]||{scientific:'',thai:'',order:''},R=rounds[o.round]||{boat:'',g:'',s:''};
+    const wm=+(o.w*f).toFixed(dp),u=unm[o.k]||0,tot=+(wm+u).toFixed(dp);
+    return [R.boat,g('pl'),g('tb'),g('am'),g('pv'),g('gr'),'',g('gp'),R.g,R.s,o.sp,s.scientific,s.thai,s.order,wm,u||'',tot,tot,o.n,freq(o.L),'','',g('mo'),g('yr')];
+  });
+}
+const q=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+const csvText=()=>'\uFEFF'+[HEAD].concat(outRows()).map(r=>r.map(q).join(',')).join('\r\n');
+const tsvText=()=>outRows().map(r=>r.join('\t')).join('\n');
+const rawText=()=>'\uFEFFtime,round,species,length_cm,weight_g\r\n'+records.map(r=>[r.time,r.round,r.species,r.length==null?'':r.length,r.weight==null?'':r.weight].map(q).join(',')).join('\r\n');
+
+function showFb(t,tryCopy){
+  const b=$('fb'),ta=$('fbt');
+  b.style.display='block';ta.value=t;ta.focus();ta.select();
+  if(tryCopy){try{if(document.execCommand('copy'))toast('คัดลอกแล้ว');}catch(e){}}
+}
+function copyText(t){
+  if(!records.length){toast('ยังไม่มีข้อมูล');return;}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(()=>toast('คัดลอกแล้ว'),()=>showFb(t,true));return;}
+  showFb(t,true);
+}
+function dl(name,text){
+  if(!records.length){toast('ยังไม่มีข้อมูล');return;}
+  try{
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
+    a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  }catch(e){showFb(text,false);}
+}
+
+/* ---------- ตัวรับเหตุการณ์ ---------- */
+$('bPoster').onclick=()=>{
+  const on=document.body.classList.toggle('poster');
+  $('bPoster').textContent=on?'ออกจากโหมดโปสเตอร์':'โหมดโปสเตอร์';
+  if(on)go('home');
+  window.scrollTo(0,0);
+};
+$('bPull').onclick=()=>syncDevice(true,false);
+$('bPull2').onclick=()=>syncDevice(true,false);
+$('bUp2').onclick=()=>{$('fh').value='';$('fh').click();};
+$('fi').addEventListener('change',e=>{const f=e.target.files[0];readFile(f);});
+$('fh').addEventListener('change',e=>{const f=e.target.files[0];readFile(f);});
+document.addEventListener('dragover',e=>e.preventDefault());
+document.addEventListener('drop',e=>{
+  e.preventDefault();
+  const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+  if(f)readFile(f);
+});
+$('rf').addEventListener('change',renderRecords);
+$('sq').addEventListener('input',renderSpecies);
+$('bCopy').onclick=()=>copyText(tsvText());
+$('bCsv').onclick=()=>dl('summary.csv',csvText());
+$('bRaw').onclick=()=>dl('fish_raw.csv',rawText());
+$('bRaw2').onclick=()=>dl('fish_raw.csv',rawText());
+$('bShow').onclick=()=>{if(!records.length){toast('ยังไม่มีข้อมูล');return;}showFb(csvText().replace(/^\uFEFF/,''),false);};
+
+$('latest').addEventListener('click',e=>{
+  const u=e.target.closest('.up2');if(u){pickPhoto(u.dataset.c);return;}
+  const b=e.target.closest('.upbtn');if(b){$('fh').value='';$('fh').click();}
+});
+$('sprows').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const c=b.dataset.c;
+  if(b.classList.contains('up')){pickPhoto(c);}
+  else if(b.classList.contains('sv')){if(photos[c])dlBlob(c+'.jpg',photos[c].blob);}
+  else if(b.classList.contains('rm')){
+    if(photos[c]){URL.revokeObjectURL(photos[c].url);delete photos[c];idbDel(c);photoVer++;renderAll();toast('ลบรูปแล้ว');}
+  }
+});
+$('pf').addEventListener('change',async e=>{
+  const f=e.target.files[0],c=pendingCode;
+  if(!f||!c)return;
+  try{
+    const b=await resizeToBlob(f,900);
+    if(photos[c])URL.revokeObjectURL(photos[c].url);
+    photos[c]={blob:b,url:URL.createObjectURL(b)};
+    idbPut(c,b);photoVer++;renderAll();
+    toast(idb?'เพิ่มรูปแล้ว':'เพิ่มรูปแล้ว (เก็บชั่วคราวในหน้านี้ ปิดหน้าแล้วหาย)');
+  }catch(err){toast(err.message);}
+  pendingCode='';
+});
+
+$('rbody2').addEventListener('click',e=>{
+  const b=e.target.closest('.del');if(!b)return;
+  records.splice(+b.dataset.i,1);refresh(false);toast('ลบรายการแล้ว');
+});
+$('rbody2').addEventListener('change',e=>{
+  const t=e.target;if(!t.classList.contains('sp'))return;
+  const v=t.value.trim().toUpperCase();
+  if(!v){renderRecords();return;}
+  records[+t.dataset.i].species=v;refresh(false);
+});
+$('sbody').addEventListener('input',e=>{
+  const t=e.target;if(!t.classList.contains('unm'))return;
+  const o=summary[+t.dataset.i];if(!o)return;
+  unm[o.k]=parseFloat(t.value)||0;
+  const f=UF(),dp=DP(),wm=+(o.w*f).toFixed(dp);
+  t.closest('tr').querySelector('.tot').textContent=+(wm+unm[o.k]).toFixed(dp);
+});
+$('rrows').addEventListener('input',e=>{
+  const t=e.target,R=rounds[t.dataset.r];if(!R)return;
+  R[t.dataset.f]=t.value;
+  if(t.dataset.f==='boat')R.auto=false;
+});
+['pl','tb','am','pv','gr','gp','mo','yr','unit','bin'].forEach(id=>{
+  $(id).addEventListener('change',()=>{
+    if(id==='mo'||id==='yr'){Object.keys(rounds).forEach(r=>{if(rounds[r].auto)rounds[r].boat=defBoat(r);});}
+    renderSummary();renderRounds();
+  });
+});
+$('bClear').onclick=()=>{
+  const b=$('bClear');
+  if(!records.length){toast('ยังไม่มีข้อมูล');return;}
+  if(!clearArm){
+    clearArm=true;b.textContent='แตะอีกครั้งเพื่อยืนยัน';
+    clearTimer=setTimeout(()=>{clearArm=false;b.textContent='ล้างข้อมูลทั้งหมด';},3000);
+    return;
+  }
+  clearTimeout(clearTimer);clearArm=false;b.textContent='ล้างข้อมูลทั้งหมด';
+  records=[];srcName='ยังไม่มีข้อมูล';devN=0;refresh(true);toast('ล้างข้อมูลแล้ว');
+};
+
+/* ===== ฐานข้อมูลชนิด: เพิ่ม/ลบ/แก้/นำเข้า/ส่งออก ===== */
+const BASE=Object.assign({},species);
+let spEdit={add:{},del:[]},dspArm='',dspT=0,rstArm=false,rstT=0;
+function spSave(){try{localStorage.setItem('aquascale_species',JSON.stringify(spEdit));}catch(e){}}
+function spLoad(){try{const t=localStorage.getItem('aquascale_species');if(t){const j=JSON.parse(t);spEdit={add:j.add||{},del:j.del||[]};}}catch(e){}}
+function spApply(){
+  Object.keys(species).forEach(k=>delete species[k]);
+  Object.keys(BASE).forEach(k=>{if(!spEdit.del.includes(k))species[k]=BASE[k];});
+  Object.keys(spEdit.add).forEach(k=>{species[k]=spEdit.add[k];});
+  $('spl').innerHTML=Object.values(species).map(s=>'<option value="'+esc(s.code)+'">'+esc(s.thai)+'</option>').join('');
+}
+function spUpsert(code,thai,sci,ord){
+  code=String(code||'').trim().toUpperCase();
+  if(!/^[A-Z0-9]{3,12}$/.test(code))throw new Error('รหัสต้องเป็นตัวอักษรอังกฤษหรือตัวเลข 3-12 ตัว');
+  thai=String(thai||'').trim();
+  if(!thai)throw new Error('กรุณากรอกชื่อไทย');
+  const was=!!species[code];
+  spEdit.add[code]={code:code,scientific:String(sci||'').trim(),thai:thai,order:String(ord||'').trim()};
+  spEdit.del=spEdit.del.filter(x=>x!==code);
+  return was;
+}
+function spRemove(c){
+  delete spEdit.add[c];
+  if(BASE[c]&&!spEdit.del.includes(c))spEdit.del.push(c);
+  spSave();spApply();refresh(false);
+  toast('ลบชนิด '+c+' แล้ว');
+}
+function spCSV(){
+  return ['code,scientific,thai,order'].concat(Object.values(species).map(s=>[s.code,s.scientific,s.thai,s.order].map(q).join(','))).join('\n');
+}
+function spImport(text){
+  const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(l=>l.trim());
+  let n=0;
+  lines.forEach((l,i)=>{
+    const c=l.split(',').map(s=>s.trim().replace(/^"|"$/g,''));
+    if(i===0&&c[0].toLowerCase()==='code')return;
+    try{spUpsert(c[0],c[2],c[1],c[3]);n++;}catch(e){}
+  });
+  spSave();spApply();refresh(false);
+  return n;
+}
+
+$('bAddSp').onclick=()=>{
+  try{
+    const was=spUpsert($('nc').value,$('nt').value,$('ns').value,$('no').value);
+    spSave();spApply();refresh(false);
+    ['nc','nt','ns','no'].forEach(id=>{$(id).value='';});
+    toast(was?'แก้ไขชนิดแล้ว':'เพิ่มชนิดแล้ว');
+  }catch(e){toast(e.message);}
+};
+$('sprows').addEventListener('click',e=>{
+  const b=e.target.closest('.ed,.dsp');if(!b)return;
+  const c=b.dataset.c;
+  if(b.classList.contains('ed')){
+    const s=species[c];if(!s)return;
+    $('nc').value=s.code;$('nt').value=s.thai;$('ns').value=s.scientific;$('no').value=s.order;
+    $('nc').scrollIntoView({block:'center'});
+    toast('แก้ในช่องด้านบนแล้วกด บันทึกชนิด');return;
+  }
+  if(dspArm!==c){
+    dspArm=c;b.textContent='แตะอีกครั้งเพื่อลบ';
+    clearTimeout(dspT);dspT=setTimeout(()=>{dspArm='';renderSpecies();},3000);return;
+  }
+  clearTimeout(dspT);dspArm='';spRemove(c);
+});
+$('bSpImp').onclick=()=>{$('spf').value='';$('spf').click();};
+$('spf').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{toast('นำเข้า '+spImport(String(r.result))+' ชนิดแล้ว');};
+  r.readAsText(f);
+});
+$('bSpExp').onclick=()=>dlBlob('species.csv',new Blob(['\uFEFF'+spCSV()],{type:'text/csv;charset=utf-8'}));
+$('bSpPush').onclick=async()=>{
+  try{
+    const r=await fetch(baseURL()+'/species.csv',{method:'POST',headers:{'Content-Type':'text/plain'},body:spCSV()});
+    if(!r.ok)throw new Error('http');
+    toast('ส่งรายการชนิดไปที่เครื่องแล้ว');
+  }catch(e){toast('ส่งไม่สำเร็จ ต้องต่อ Wi-Fi ของเครื่อง และเปิดหน้านี้จาก http://192.168.4.1');}
+};
+$('bSpPull').onclick=async()=>{
+  try{
+    const r=await fetch(baseURL()+'/species.csv',{cache:'no-store'});
+    if(!r.ok)throw new Error('http');
+    toast('นำเข้า '+spImport(await r.text())+' ชนิดจากเครื่องแล้ว');
+  }catch(e){toast('ดึงไม่สำเร็จ (เครื่องอาจยังไม่มีไฟล์ species.csv)');}
+};
+$('bSpReset').onclick=()=>{
+  const b=$('bSpReset');
+  if(!rstArm){
+    rstArm=true;b.textContent='แตะอีกครั้งเพื่อยืนยัน';
+    rstT=setTimeout(()=>{rstArm=false;b.textContent='คืนค่าตั้งต้น';},3000);return;
+  }
+  clearTimeout(rstT);rstArm=false;b.textContent='คืนค่าตั้งต้น';
+  spEdit={add:{},del:[]};spSave();spApply();refresh(false);
+  toast('คืนค่ารายการชนิดตั้งต้นแล้ว');
+};
+
+/* ===== โปรไฟล์ (โลโก้): ใช้ logo.png ข้างไฟล์ หรือแตะโลโก้เพื่อเลือกรูป ===== */
+const LOGO_KEY='plasize_logo';
+function setLogo(src){
+  const el=$('logo'),old=el.querySelector('img');
+  if(old)old.remove();
+  if(!src){$('logoFb').style.display='';return;}
+  const im=new Image();
+  im.alt='Pla Size';
+  im.onload=()=>{$('logoFb').style.display='none';el.appendChild(im);};
+  im.onerror=()=>{$('logoFb').style.display='';};
+  im.src=src;
+}
+function loadLogo(){
+  let s='';
+  try{s=localStorage.getItem(LOGO_KEY)||'';}catch(e){}
+  setLogo(s||'logo.png');
+}
+function logoFromFile(file){
+  return new Promise((res,rej)=>{
+    const img=new Image(),u=URL.createObjectURL(file);
+    img.onload=()=>{
+      const S=256,s=Math.min(img.width,img.height),sx=(img.width-s)/2,sy=(img.height-s)/2;
+      const cv=document.createElement('canvas');cv.width=S;cv.height=S;
+      const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,S,S);
+      cx.drawImage(img,sx,sy,s,s,0,0,S,S);
+      URL.revokeObjectURL(u);res(cv.toDataURL('image/jpeg',0.9));
+    };
+    img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('เปิดรูปนี้ไม่ได้'));};
+    img.src=u;
+  });
+}
+$('logo').addEventListener('click',()=>{$('lf').value='';$('lf').click();});
+$('lf').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const d=await logoFromFile(f);
+    try{localStorage.setItem(LOGO_KEY,d);}catch(er){toast('เก็บรูปถาวรไม่ได้ รูปจะหายเมื่อปิดหน้า');}
+    setLogo(d);toast('เปลี่ยนรูปโปรไฟล์แล้ว');
+  }catch(err){toast(err.message);}
+});
+
+/* ---------- เริ่มต้น ---------- */
+spLoad();spApply();
+const d0=new Date();
+$('mo').value=d0.getMonth()+1;$('yr').value=d0.getFullYear();
+refresh(true);
+idbOpen().then(idbLoadAll).then(()=>{photoVer++;renderAll();});
+loadLogo();
+if(!HOSTED)loop();
+</script>
+</body>
+</html>
